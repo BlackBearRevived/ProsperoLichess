@@ -136,9 +136,6 @@ the application. Do not commit credentials; `.env` is ignored by Git.
 
 ## Persistent configuration
 
-ProsperoLichess requests filesystem access through its bundled one-shot Lapy
-helper before loading user state. Configuration, the Lichess account token,
-saved games, puzzle records and the language override live under
-`/data/prosperolichess`. Atomic temporary-file replacement avoids partial
-writes. If elevation is unavailable, the launch remains usable and falls back
-to `/download0/prosperolichess` for that run.
+Configuration, the account token, saved games, puzzle records and the language
+override all use `/download0/prosperolichess` in the title sandbox.
+Settings are written by atomic temporary-file replacement.

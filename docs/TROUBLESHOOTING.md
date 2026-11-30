@@ -140,10 +140,8 @@ The script writes only to `.deps/native/` and never installs packages globally.
 - Consult loader diagnostics; the home-screen message alone is not a root
   cause.
 
-## `/data/prosperolichess` is missing
+## Player data is missing
 
-Confirm that loopback TCP port 9021 has a compatible ELF loader. The app first
-tries an already-resident Lapy service, then sends its bundled exact-title
-one-shot helper. If neither route works, it intentionally uses
-`/download0/prosperolichess`; keep a positive `downloadDataSize` in
-`sce_sys/param.json` for that fallback.
+Look under the running title's `/download0/prosperolichess`. This build always
+uses sandbox storage, including on consoles with an older global save directory.
+Keep a positive `downloadDataSize` in `sce_sys/param.json`.

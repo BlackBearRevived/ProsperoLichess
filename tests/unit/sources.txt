@@ -3,6 +3,7 @@
 # Nothing here may need OpenGL: screens only record draw lists, and the app's
 # composition lives in src/app/app_render.cpp, which is left out.
 host/platform_host.cpp
+src/platform/ps5/storage_paths.cpp
 src/audio/cues.cpp
 src/audio/mixer.cpp
 src/audio/music.cpp

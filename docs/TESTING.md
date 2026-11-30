@@ -108,12 +108,11 @@ after every move). Every script is also a PC scenario
 (`PCH_ONLY=hardware-passplay bash tools/host-snapshots.sh build/snapshots`,
 with `PCH_ONLINE=1` for the two that talk to lichess.org): replay a script
 there and look at its pictures before sending it to a console. While the
-title runs, its pictures are read over FTP from
-`/data/prosperolichess/shots` (or the sandbox fallback when elevation is unavailable).
+title runs, its pictures are in `/download0/prosperolichess/shots` inside its mounted sandbox.
 
 ## Trying an update
 
-The app updates itself from the signed homebrew.page catalog. Before the
+The app can report a newer version from the signed homebrew.page catalog. Both install formats are updated manually. Before the
 catalog lists a newer release, a test deployment can name one itself: put
 `assets/test/update-offer.txt` beside the script, holding five lines (the new
 content version, the release's name, the address of its ZIP on github.com, its

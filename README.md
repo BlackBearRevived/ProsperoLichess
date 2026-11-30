@@ -139,7 +139,7 @@ Nothing is installed globally by the project build. See
 ## Build
 
 ```bash
-# Title folder and its ZIP: what CI builds and a release carries.
+# Build the title folder and ZIP locally. CI also builds a PKG.
 make
 ```
 
