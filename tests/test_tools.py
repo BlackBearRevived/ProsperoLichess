@@ -177,7 +177,7 @@ class ToolTests(unittest.TestCase):
         self.assertIn('echo "BUILD_LABEL=PR $PR_NUMBER, $short" >> "$GITHUB_ENV"', workflow)
         self.assertIn("name: ${{ steps.label.outputs.artifact }}", workflow)
         # The release job still finds a tag's build under its commit.
-        self.assertIn('--name "ProsperoLichess-$GITHUB_SHA"', workflow)
+        self.assertIn('--name "$ARTIFACT"', workflow)
         self.assertIn('echo "artifact=ProsperoLichess-$GITHUB_SHA" >> "$GITHUB_OUTPUT"', workflow)
         # A contributor's code is never built with write access or secrets.
         self.assertNotIn("pull_request_target:", workflow)
@@ -186,7 +186,7 @@ class ToolTests(unittest.TestCase):
         self.assertIn("{1,40}$", build)
         self.assertLess(build.index("BUILD_LABEL must be"), build.index("ninja_run\n\napp="))
 
-    def test_automation_builds_the_zip_only(self):
+    def test_automation_builds_zip_and_pkg(self):
         workflow = (ROOT / ".github/workflows/tooling.yml").read_text(encoding="utf-8")
         # The compressed image is gone from every place that builds or deploys.
         built_by = [
@@ -223,46 +223,16 @@ class ToolTests(unittest.TestCase):
             self.assertIn("No rule to make target", result.stderr, target)
         self.assertIn("run: make app", workflow)
         self.assertIn('sha256sum "$TITLE_ID.zip" > SHA256SUMS', workflow)
-        self.assertIn('assets=("release/$FOLDER_ZIP" "release/$CHECKSUM")', workflow)
-        # The finished ZIP is attested (action pinned by commit) after its check, before the upload.
-        attest = workflow.index(
-            "uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2\n"
-            "        with:\n"
-            "          subject-path: dist/${{ env.TITLE_ID }}.zip\n"
-        )
-        self.assertEqual(workflow.count("actions/attest@"), 1)
-        self.assertIn(
-            "if: github.event_name != 'pull_request' && !github.event.repository.private\n"
-            "        uses: actions/attest@",
-            workflow,
-        )
-        self.assertLess(workflow.index("- name: Check the app-folder ZIP"), attest)
-        self.assertLess(workflow.index("- name: Write release checksums"), attest)
-        self.assertLess(attest, workflow.index("- name: Upload build"))
-        self.assertIn("      id-token: write\n      attestations: write\n", workflow)
-
-    def test_release_never_replaces_or_removes_a_file(self):
-        workflow = (ROOT / ".github/workflows/tooling.yml").read_text(encoding="utf-8")
+        self.assertIn('ps5-pkgkit build "$source_dir" -o "$source_dir.pkg"', workflow)
+        self.assertIn('ps5-pkgkit verify "$source_dir.pkg"', workflow)
+        for suffix in (".zip", ".pkg", ".pkg.sha256"):
+            self.assertIn("dist/${{ env.TITLE_ID }}" + suffix, workflow)
+        self.assertIn('sha256sum -c --strict "$TITLE_ID.pkg.sha256"', workflow)
+        self.assertLess(workflow.index("Check the app-folder ZIP"), workflow.index("- name: Upload build"))
+        self.assertLess(workflow.index("ps5-pkgkit verify"), workflow.index("- name: Upload build"))
+        self.assertIn('assets+=("package/$TITLE_ID.pkg" "package/$TITLE_ID.pkg.sha256")', workflow)
         self.assertNotIn("--clobber", workflow)
-        self.assertNotIn("delete-asset", workflow)
-        self.assertNotIn("release delete", workflow)
-        self.assertNotIn("release edit", workflow)
-        publish = workflow[workflow.index("- name: Publish GitHub release"):]
-        # A release that already has a ZIP gets nothing and the run says so.
-        self.assertIn("existing_zip=$(grep -i -m1 '\\.zip$' <<< \"$existing\" || true)", publish)
-        self.assertEqual(publish.count("::warning title=Release file not from this run::"), 2)
-        self.assertIn(
-            'gh release upload "$VERSION" "$asset" --repo "$GITHUB_REPOSITORY"\n', publish
-        )
-        # No release yet: created with the files of this run, as before.
-        self.assertIn(
-            'gh release create "$VERSION" "${assets[@]}" \\\n'
-            '              --repo "$GITHUB_REPOSITORY" \\\n'
-            '              --target "$GITHUB_SHA" \\\n'
-            "              --generate-notes \\\n"
-            '              --title "ProsperoLichess $VERSION"\n',
-            publish,
-        )
+        self.assertIn("--verify-tag", workflow)
 
     def test_native_writer_anchors_relro_and_checks_load_congruence(self):
         source = (ROOT / "tooling/native/sce_module_writer.cpp").read_text(

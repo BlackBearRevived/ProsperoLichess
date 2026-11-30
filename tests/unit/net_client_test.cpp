@@ -133,7 +133,7 @@ TEST_F(NetClient, PostFormWithBearerTokenAndUserAgent)
                              "auth=Bearer lip_testtoken123\n"
                              "ctype=application/x-www-form-urlencoded\n"
                              "ua=ProsperoLichess/test (PS5; "
-                             "+https://github.com/blackbearreloaded/ProsperoLichess)\n"
+                             "+https://github.com/BlackBearRevived/ProsperoLichess)\n"
                              "body=text=good%20game&room=a%26b");
 
     // A request marked as not for the account never carries the token.

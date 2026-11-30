@@ -1,7 +1,7 @@
 # OpenGL integration
 
 ProsperoLichess renders with OpenGL 4.6 Core through EGL, provided by the
-statically linked [ps5-opengl](https://github.com/blackbearreloaded/ps5-opengl)
+statically linked [ps5-opengl](https://github.com/BlackBearRevived/ps5-opengl)
 SDK. This page lists every change made to the boilerplate for it, so each one
 can be re-checked when the boilerplate or the SDK is updated.
 

@@ -6,15 +6,15 @@ artifact on every supported firmware. The native linker discovers referenced
 platform imports from the public SDK stubs; no firmware offsets belong in app
 code.
 
-## Persistent files under `/data/prosperolichess`
+## Persistent files under `/download0/prosperolichess`
 
 Set a positive `downloadDataSize` in `sce_sys/param.json`. Write a complete
 temporary file, flush it, and rename it over the stable path so interruption
 cannot leave a partially written configuration:
 
 ```cpp
-const char temporary[] = "/data/prosperolichess/settings.tmp";
-const char current[] = "/data/prosperolichess/settings.bin";
+const char temporary[] = "/download0/prosperolichess/settings.tmp";
+const char current[] = "/download0/prosperolichess/settings.bin";
 
 int descriptor = open(temporary, O_WRONLY | O_CREAT | O_TRUNC, 0600);
 // Loop on write() until every byte is stored, then fsync() and close().
@@ -25,8 +25,7 @@ if (rename(temporary, current) != 0) {
 
 Use versioned, bounded records and validate every length before loading them.
 Use `platform/ps5/storage_paths` in application code rather than spelling the
-path directly. It selects `/data/prosperolichess` after Lapy elevation and the
-title-local `/download0/prosperolichess` fallback otherwise. Keep user state
+path directly. Player data always uses the title sandbox. Keep user state
 outside the replaceable application folder.
 
 ## Controller input

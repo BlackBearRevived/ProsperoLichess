@@ -30,7 +30,6 @@ for command in python3 sha256sum; do
     }
 done
 bash "$root/tools/setup-native-dependencies.sh" >/dev/null
-python3 -B "$root/tools/build-lapy-helper.py"
 
 param="$root/sce_sys/param.json"
 title_id=$(python3 - "$param" <<'PY'
@@ -278,14 +277,7 @@ fi
 mkdir -p "$app/assets/licenses"
 cp "$root/LICENSE" "$app/assets/licenses/GPL-3.0.txt"
 cp "$root/THIRD_PARTY_NOTICES.md" "$app/assets/licenses/THIRD_PARTY_NOTICES.md"
-cp "$root/build/lapy-owned-helper/lapy.elf" "$app/lapy.elf"
-cp "$root/build/lapy-owned-helper/lapy-manifest.json" "$app/lapy-manifest.json"
-cp "$root/build/lapy-owned-helper/LICENSE.Lapy" "$app/assets/licenses/Lapy-MIT.txt"
 cp "$root/third_party/miniz/LICENSE" "$app/assets/licenses/miniz-MIT.txt"
-make -s -C "$root/tools/self_update_helper" PS5_PAYLOAD_SDK="$sdk_root" \
-    OUTPUT="$root/build/self-update/self-updater.elf"
-python3 "$root/tools/validate-loader-elf.py" "$root/build/self-update/self-updater.elf"
-cp "$root/build/self-update/self-updater.elf" "$app/self-updater.elf"
 # Directory listing returns nothing under /app0 on the console, so each
 # audio folder carries an index of its files (read by save::list_files).
 for dir in "$app/assets/audio/music" "$app"/assets/audio/sfx/*/; do
@@ -327,9 +319,7 @@ done
 "$tool" self --inspect --file "$app/eboot.bin"
 
 printf '==> [zip] Archiving the application folder\n'
-(cd "$dist" && python3 -m zipfile -c "$title_id.zip" "$title_id")
-# Every entry stored as 0777: the console only starts an app whose files are open to all.
-python3 "$root/tools/zip-open-modes.py" "$dist/$title_id.zip"
+python3 "$root/tools/package-app.py" "$app" "$dist/$title_id.zip"
 
 printf 'Build complete.\nApp folder: %s\n' "$app"
 printf 'Folder ZIP: %s\n' "$dist/$title_id.zip"

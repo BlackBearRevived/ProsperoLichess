@@ -31,7 +31,7 @@ Two details are deliberate:
    **Actions**).
 2. Download the artifact named `ProsperoLichess-PR<number>-<commit>` from the run's **Artifacts**
    list. GitHub requires a signed-in account with access to the repository for this.
-3. Unpack it: it holds `PPSA99009.zip` (the app folder) and `SHA256SUMS`. Check the ZIP with
+3. Unpack it: it holds `PPSA99009.zip`, `PPSA99009.pkg`, and their checksums. Check the ZIP with
    `sha256sum -c SHA256SUMS`, then install as described in [Deployment](DEPLOYMENT.md).
 
 ## The label file

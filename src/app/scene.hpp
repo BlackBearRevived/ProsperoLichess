@@ -53,7 +53,7 @@ struct Context
     ui::Feedback *feedback = nullptr;    // sounds and rumble asked for this frame
     lichess::Session *lichess = nullptr; // online services (may be offline)
     const puzzles::Pack *pack = nullptr; // offline puzzles (nullptr if missing)
-    std::string data_root;               // writable: /data/prosperolichess after elevation
+    std::string data_root;               // writable: /download0/prosperolichess
     std::string assets;                  // read-only: /app0/assets
     std::string version;
     float time = 0.0f; // seconds since launch

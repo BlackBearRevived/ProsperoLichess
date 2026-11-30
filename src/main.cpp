@@ -25,7 +25,6 @@
 #include "platform/ps5/audio_out.hpp"
 #include "platform/ps5/curl_platform.hpp"
 #include "platform/ps5/display_egl.hpp"
-#include "platform/ps5/elevation/elevation.hpp"
 #include "platform/ps5/pad.hpp"
 #include "platform/ps5/storage_paths.hpp"
 #include "platform/ps5/system.hpp"
@@ -207,15 +206,10 @@ int main()
 {
     using namespace pch;
     sys::log("[PCH] entry");
-    const auto elevation_status = elevation::request(elevation::Capability::filesystem);
-    storage::set_filesystem_access(elevation_status == elevation::Status::ok);
     g_assets = storage::app_file("assets");
     g_data_root = storage::data_root();
     g_shots = storage::data_file("shots");
     g_guest_root = storage::data_file("guest");
-    sys::log("[PCH] elevation status=%u path=%s app=%s data=%s",
-             static_cast<unsigned>(elevation_status), elevation::path(),
-             storage::app_root().c_str(), g_data_root.c_str());
     sys::log("[PCH] storage dir=%d", save::ensure_directory(g_data_root) ? 1 : 0);
 
     // Unattended test deployments carry a controller script; releases do not.

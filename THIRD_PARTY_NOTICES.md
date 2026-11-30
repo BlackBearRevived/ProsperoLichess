@@ -10,11 +10,11 @@ ProsperoLichess exists thanks to the maintainers and contributors of:
   offline puzzle pack;
 - the chess piece artists Colin M.L. Burnett (cburnett), Armando Hernández
   Marroquín (merida) and Alexis Luengas (chessnut);
-- [ps5-opengl](https://github.com/blackbearreloaded/ps5-opengl), with
+- [ps5-opengl](https://github.com/BlackBearRevived/ps5-opengl), with
   [Mesa](https://mesa3d.org/) and OpenGNM PSBC, for OpenGL 4.6 on PS5;
-- [ps5-homebrew-ui](https://github.com/blackbearreloaded/ps5-homebrew-ui) for
+- [ps5-homebrew-ui](https://github.com/BlackBearRevived/ps5-homebrew-ui) for
   the interface: its renderer, themes and component library;
-- [PS5 Native App Boilerplate](https://github.com/blackbearreloaded/ps5-native-app-boilerplate)
+- [PS5 Native App Boilerplate](https://github.com/BlackBearRevived/ps5-native-app-boilerplate)
   and the [PS5 Payload SDK](https://github.com/ps5-payload-dev/sdk) by
   John Törnblom for the native foundation;
 - [SharpProspero](https://github.com/SvenGDK/SharpProspero) by SvenGDK for the
@@ -74,7 +74,7 @@ original licence header, and is linked into the PS5 application.
 
 The drawing, theme and component layers (`src/gfx`, `src/ui`, and the input,
 motion and sound-cue code they build on) are taken from
-[ps5-homebrew-ui](https://github.com/blackbearreloaded/ps5-homebrew-ui),
+[ps5-homebrew-ui](https://github.com/BlackBearRevived/ps5-homebrew-ui),
 Copyright (C) 2026 BlackBearReloaded, GPL-3.0-or-later, at the commit recorded
 in `src/ui/KIT_COMMIT`. The changes made to it here are listed in
 [docs/UI.md](docs/UI.md).
@@ -157,33 +157,16 @@ The PS5 application links its own libcurl; see "HTTPS on the console" below.
 [ProsperoEden](https://github.com/blackbearreloaded/ProsperoEden), derived
 from the GPL-3.0-or-later PS5 Native App Boilerplate update kit at the commit
 recorded in `UPSTREAM`. The signed-catalog checker and self-update engine use
-the app's existing libcurl platform setup. The separately built
-`self-updater.elf` performs the final in-place folder replacement.
+the app's existing libcurl platform setup. The sandbox build presents available versions for manual installation.
 
 The update helper uses [miniz](https://github.com/richgel999/miniz) 3.0.2,
 MIT, vendored unmodified in `third_party/miniz` with its `LICENSE`. That
 license is also shipped in `assets/licenses/miniz-MIT.txt`.
 
-## Filesystem elevation
-
-The package carries an exact-title one-shot helper built from the pinned
-[compatibility fork](https://github.com/blackbearreloaded/PS5-Lapy-JB-Daemon) of
-[mpereiraesaa's PS5-Lapy-JB-Daemon fork](https://github.com/mpereiraesaa/PS5-Lapy-JB-Daemon)
-(its donor-release and firmware 13.60 fixes were merged there as PR 48 and PR 49),
-which builds on ArkSama's PS5-Lapy-JB-Daemon. It is built with the PS5 Payload
-SDK v0.42. Lapy is MIT licensed and its
-shared protocol header is LGPL-2.1-or-later. The pinned upstream source,
-generated manifest, ELF hash, protocol hash and required retry feature are
-verified before packaging; its license ships as `Lapy-MIT.txt`.
-
-The helper build also uses the pinned single-header
-[ps5log](https://github.com/mpereiraesaa/ps5-agc-gears/tree/1ae1f9182abd2770c131b97419034fb85173c2dc/native/ps5log)
-client, GPL-3.0-or-later.
-
 ## OpenGL runtime
 
 The PS5 build statically links the
-[ps5-opengl](https://github.com/blackbearreloaded/ps5-opengl) SDK
+[ps5-opengl](https://github.com/BlackBearRevived/ps5-opengl) SDK
 (GPL-3.0-or-later), which contains Mesa (MIT) and OpenGNM PSBC components under
 their own licenses. The SDK is fetched or selected at build time and is not
 stored in this repository; its license texts ship inside the SDK archive.

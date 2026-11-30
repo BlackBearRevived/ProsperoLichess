@@ -120,9 +120,10 @@ void *check(void *)
     if (state == SELF_UPDATE_AVAILABLE || state == SELF_UPDATE_NOT_INSTALLABLE)
     {
         const std::lock_guard guard(lock);
-        answer = state;
+        // Sandbox builds offer manual updates for both install formats.
+        answer = SELF_UPDATE_NOT_INSTALLABLE;
         offer = result;
-        pending = {state == SELF_UPDATE_AVAILABLE,
+        pending = {false,
                    result.version[0] ? result.version : result.available,
                    result.available,
                    result.size,

@@ -38,7 +38,7 @@ std::string user_agent(std::string_view version)
 {
     std::string agent = "ProsperoLichess/";
     agent += version.empty() ? std::string_view("dev") : version;
-    agent += " (PS5; +https://github.com/blackbearreloaded/ProsperoLichess)";
+    agent += " (PS5; +https://github.com/BlackBearRevived/ProsperoLichess)";
     return agent;
 }
 

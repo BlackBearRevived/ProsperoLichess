@@ -484,7 +484,7 @@ class SettingsPage final : public Page
             tr("Version"), ctx.version.empty() ? std::string(tr("Unknown")) : ctx.version));
         blocks.push_back(TextBlock::key_value(tr("Licence"), "GPL-3.0-or-later"));
         blocks.push_back(
-            TextBlock::key_value(tr("Source"), "github.com/blackbearreloaded/ProsperoLichess"));
+            TextBlock::key_value(tr("Source"), "github.com/BlackBearRevived/ProsperoLichess"));
 
         blocks.push_back(TextBlock::heading(tr("Powered by Lichess"), 2));
         blocks.push_back(TextBlock::paragraph(

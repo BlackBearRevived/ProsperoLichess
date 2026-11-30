@@ -1,7 +1,7 @@
 # The interface: how screens are built
 
 Everything on screen is drawn with the draw list and the component library
-of [ps5-homebrew-ui](https://github.com/blackbearreloaded/ps5-homebrew-ui)
+of [ps5-homebrew-ui](https://github.com/BlackBearRevived/ps5-homebrew-ui)
 (the "kit"). On top of it the app has a look of its own, the **house look**:
 lit panels, an accent and a sky per part of the app, figures with their lines
 over time, a rail with the app's mark. [LOOK.md](LOOK.md) describes it; this

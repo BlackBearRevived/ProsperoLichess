@@ -24,14 +24,8 @@ The picture shows the Watch page running on a PlayStation 5, with a live game fr
 
 > [!NOTE]
 > The current version is `01.000.000`: see the
-> [releases](https://github.com/blackbearreloaded/ProsperoLichess/releases) and the
+> [releases](https://github.com/BlackBearRevived/ProsperoLichess/releases) and the
 > [changelog](CHANGELOG.md).
-
-> [!IMPORTANT]
-> ProsperoLichess includes its exact-title one-shot
-> [Lapy](https://github.com/mpereiraesaa/PS5-Lapy-JB-Daemon) helper. The
-> jailbreak environment only needs a local ELF loader on TCP port 9021; a
-> separately loaded resident Lapy service is optional.
 
 ## Highlights
 
@@ -96,12 +90,12 @@ The picture shows the Watch page running on a PlayStation 5, with a live game fr
 ## Project foundation
 
 > [!IMPORTANT]
-> **Built on the [PS5 Native App Boilerplate](https://github.com/blackbearreloaded/ps5-native-app-boilerplate).**
-> ProsperoLichess keeps the template's C++20 structure, reproducible runtime,
+> **Built on the [PS5 Native App Boilerplate](https://github.com/BlackBearRevived/ps5-native-app-boilerplate).**
+> Based on [template revision 73ff15d](https://github.com/BlackBearRevived/ps5-native-app-boilerplate/commit/73ff15d32b7091a34d0a29af289ab5f850d51472), ProsperoLichess keeps the template's C++20 structure, reproducible runtime,
 > native FSELF tooling, tests, safe folder deployment and release automation.
 
 > [!IMPORTANT]
-> **Rendering uses [ps5-opengl](https://github.com/blackbearreloaded/ps5-opengl).**
+> **Rendering uses [ps5-opengl](https://github.com/BlackBearRevived/ps5-opengl).**
 > The app creates an OpenGL 4.6 Core context through EGL and links the
 > ps5-opengl SDK statically. The SDK release is pinned by version and checksum
 > in [`tools/fetch-opengl-sdk.sh`](tools/fetch-opengl-sdk.sh); see
@@ -109,9 +103,7 @@ The picture shows the Watch page running on a PlayStation 5, with a live game fr
 
 Once per launch the app asks homebrew.page whether a newer release is listed
 (one HTTPS GET of `https://homebrew.page/api/v1/apps/PPSA99009.json`, without
-your Lichess token). A signed update offer opens an animated install dialog.
-Folder installs can download, verify, unpack and replace themselves in place;
-package-image installs retain the manual update path below.
+your Lichess token). Install newer builds using the ZIP or PKG below.
 
 Networking uses libcurl with OpenSSL (from PacBrew) over the console's own
 sockets and certificate list, with the system HTTP service kept as a fallback;
@@ -124,7 +116,7 @@ the chess rules, move generation and notation are implemented in `src/chess/`.
 | Category | Game |
 | Current version | `01.000.000` |
 | Version source | [`sce_sys/param.json`](sce_sys/param.json) |
-| Writable data | `/data/prosperolichess` (`/download0/prosperolichess` fallback) |
+| Writable data | `/download0/prosperolichess` (title sandbox) |
 
 ## Requirements
 
@@ -175,48 +167,28 @@ effects) and `tools/render-art.sh` (icon and backgrounds).
 
 ## GitHub Actions and releases
 
-The [Build workflow](.github/workflows/tooling.yml) runs on every pull request,
-version tag, and manual dispatch (pushes to `main` build nothing). It lints, runs the host
-tests, reproduces `runtime/libc.prx`, builds `PPSA99009.zip`,
-and writes `SHA256SUMS` for it. A pull request's build is named by
-its number and commit: see [Pull-request builds](docs/PULL_REQUEST_BUILDS.md).
+The [Build workflow](.github/workflows/tooling.yml) lints the source, runs the
+host tests, reproduces the runtime and builds the app on Linux. Pushes to
+`main`, pull requests and manual runs produce an Actions artifact with both
+install formats. Version tags can publish the same files to a private release.
 
-Releases are attested: the workflow signs the ZIP's build provenance, and a downloaded release
-ZIP can be checked with `gh attestation verify PPSA99009.zip -R blackbearreloaded/ProsperoLichess`
-(GitHub CLI). That covers releases built since the step was added; 01.000.000 was built before
-it and has no attestation.
-
-Pushing a tag equal to `contentVersion` publishes a GitHub Release with those
-files, built from the tagged commit. A build on `main` is started by hand
-(**Actions**, **Build**, **Run workflow**) and publishes nothing.
-
-A release's files are the ones the workflow run for its tag built and
-attested; none is attached by hand. If the release already exists without a ZIP
-(notes written ahead, or a draft), the run adds its files and leaves the title and notes as
-they are. If it already has a ZIP, the run uploads nothing, replaces nothing and prints a
-warning: that file did not come from this run.
+| File | Use |
+| --- | --- |
+| `PPSA99009.zip` | Extract the complete `PPSA99009/` folder for ShadowMount. |
+| `PPSA99009.pkg` | Install through a compatible homebrew package installer. |
+| `SHA256SUMS`, `PPSA99009.pkg.sha256` | Verify the downloaded ZIP and PKG. |
 
 ## Install or update
 
-1. Download `PPSA99009.zip` from a GitHub release and verify it with
-   `SHA256SUMS`.
-2. Fully close ProsperoLichess.
-3. Extract `PPSA99009.zip` and upload its complete `PPSA99009` directory to
-   `/data/homebrew/`, producing `/data/homebrew/PPSA99009/eboot.bin`. Do not
-   upload the ZIP itself.
-4. Restart ShadowMountPlus cleanly or restart the PS5, then wait for
-   ShadowMountPlus to rediscover the title before launching it.
+1. Sign in to GitHub, open a successful **Build** run and download its app artifact.
+2. Extract the artifact. Run `sha256sum -c SHA256SUMS` and `sha256sum -c PPSA99009.pkg.sha256`.
+3. Close the app. For a folder install, extract the inner ZIP into `/data/homebrew/`
+   so the executable is at `/data/homebrew/PPSA99009/eboot.bin`. For a package
+   install, open `PPSA99009.pkg` in your installer.
 
-Keeping the title ID as `PPSA99009` preserves your sign-in, saved games and
-settings in `/data/prosperolichess`.
-
-For a folder install, the in-app **Update now** path downloads the release ZIP,
-verifies its catalog SHA-256, unpacks it beside the app, and hands the final
-atomic replacement to `self-updater.elf`. The app closes only after the helper
-accepts the job. Circle cancels before replacement; failures leave the current
-installation untouched and offer a retry. An install from an older build's image is
-replaced by hand with the app fully closed: a mounted image cannot update
-itself in place.
+Both formats read assets from `/app0` and store player data under
+`/download0/prosperolichess`. Older saves in `/data/prosperolichess` are
+left in place and are not loaded automatically.
 
 ## Deploy
 
@@ -277,7 +249,7 @@ trims and levels raw clips. The music player plays every OGG song in
 generated with ElevenLabs Music ship with the app. Convert songs with `tools/prepare-music.sh <folder>` (OGG, 48 kHz,
 -18 LUFS). The home-screen selection music is `sce_sys/snd0.at9`, an ATRAC9
 loop; create or replace it with
-[ps5-at9-converter](https://github.com/blackbearreloaded/ps5-at9-converter).
+[ps5-at9-converter](https://github.com/BlackBearRevived/ps5-at9-converter).
 
 ## Source layout
 

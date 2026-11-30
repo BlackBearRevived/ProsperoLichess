@@ -50,7 +50,7 @@ struct ClientOptions
     std::size_t max_line_bytes = 256u * 1024u;
 };
 
-// "ProsperoLichess/<version> (PS5; +https://github.com/blackbearreloaded/ProsperoLichess)"
+// "ProsperoLichess/<version> (PS5; +https://github.com/BlackBearRevived/ProsperoLichess)"
 std::string user_agent(std::string_view version);
 
 // Every public method is meant for the main (UI) thread and never blocks on the

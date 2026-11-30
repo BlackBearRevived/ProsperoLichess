@@ -51,9 +51,9 @@ TEST(NetUserAgent, Format)
 {
     EXPECT_EQ(
         pch::net::user_agent("01.002.003"),
-        "ProsperoLichess/01.002.003 (PS5; +https://github.com/blackbearreloaded/ProsperoLichess)");
+        "ProsperoLichess/01.002.003 (PS5; +https://github.com/BlackBearRevived/ProsperoLichess)");
     EXPECT_EQ(pch::net::user_agent(""),
-              "ProsperoLichess/dev (PS5; +https://github.com/blackbearreloaded/ProsperoLichess)");
+              "ProsperoLichess/dev (PS5; +https://github.com/BlackBearRevived/ProsperoLichess)");
 }
 
 TEST(NetJson, YyjsonParsesLichessEvent)
