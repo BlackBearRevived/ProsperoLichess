@@ -25,6 +25,7 @@
 #include "platform/ps5/audio_out.hpp"
 #include "platform/ps5/curl_platform.hpp"
 #include "platform/ps5/display_egl.hpp"
+#include "platform/ps5/elevation/elevation.hpp"
 #include "platform/ps5/pad.hpp"
 #include "platform/ps5/storage_paths.hpp"
 #include "platform/ps5/system.hpp"
@@ -48,8 +49,8 @@ namespace
 std::string g_assets = "/app0/assets";
 std::string g_data_root = "/download0/prosperolichess";
 // Unattended runs save a picture at every mark of their script. A PC reads
-// them over FTP while the title runs (the title's storage is mounted only
-// then): /mnt/sandbox/<TITLE_ID>_000/download0/prosperolichess/shots.
+// them over FTP: /data/prosperolichess/shots, or without Lapy access, while the
+// title runs, /mnt/sandbox/<TITLE_ID>_000/download0/prosperolichess/shots.
 std::string g_shots = "/download0/prosperolichess/shots";
 // An unattended run that asks for it (`guest`) keeps everything it saves
 // here: it starts signed out with default settings and never reads or writes
@@ -206,10 +207,17 @@ int main()
 {
     using namespace pch;
     sys::log("[PCH] entry");
+    // Filesystem access through the bundled Lapy helper decides where the app keeps
+    // its data (/data/prosperolichess); without it the title sandbox is used.
+    const auto elevation_status = elevation::request(elevation::Capability::filesystem);
+    storage::set_filesystem_access(elevation_status == elevation::Status::ok);
     g_assets = storage::app_file("assets");
     g_data_root = storage::data_root();
     g_shots = storage::data_file("shots");
     g_guest_root = storage::data_file("guest");
+    sys::log("[PCH] elevation status=%u path=%s app=%s data=%s",
+             static_cast<unsigned>(elevation_status), elevation::path(),
+             storage::app_root().c_str(), g_data_root.c_str());
     sys::log("[PCH] storage dir=%d", save::ensure_directory(g_data_root) ? 1 : 0);
 
     // Unattended test deployments carry a controller script; releases do not.

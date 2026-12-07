@@ -15,7 +15,7 @@ in two places borrows the other's catalog when its own is missing (`fr-CA` and
 A catalog the fonts cannot draw in full is not used: English is better than
 missing letters.
 
-A file `/download0/prosperolichess/language.txt`,
+A file `/data/prosperolichess/language.txt`,
 holding a tag, chooses another language whatever the console says; `en-US`
 there keeps the app in English.
 

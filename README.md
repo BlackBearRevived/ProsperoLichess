@@ -27,6 +27,13 @@ The picture shows the Watch page running on a PlayStation 5, with a live game fr
 > [releases](https://github.com/BlackBearRevived/ProsperoLichess/releases) and the
 > [changelog](CHANGELOG.md).
 
+> [!IMPORTANT]
+> ProsperoLichess includes its exact-title one-shot
+> [Lapy](https://github.com/BlackBearRevived/ps5-lapy-bootstrap) helper. The
+> jailbreak environment only needs a local ELF loader on TCP port 9021; a
+> separately loaded resident Lapy service is optional. With it the app keeps
+> its settings, account and games in `/data/prosperolichess`.
+
 ## Highlights
 
 - **Lichess on your TV:** play rated or casual games against people, challenge Stockfish
@@ -91,8 +98,14 @@ The picture shows the Watch page running on a PlayStation 5, with a live game fr
 
 > [!IMPORTANT]
 > **Built on the [PS5 Native App Boilerplate](https://github.com/BlackBearRevived/ps5-native-app-boilerplate).**
-> Based on [template revision 73ff15d](https://github.com/BlackBearRevived/ps5-native-app-boilerplate/commit/73ff15d32b7091a34d0a29af289ab5f850d51472), ProsperoLichess keeps the template's C++20 structure, reproducible runtime,
+> Based on [template revision 00fa9f1](https://github.com/BlackBearRevived/ps5-native-app-boilerplate/commit/00fa9f1), ProsperoLichess keeps the template's C++20 structure, reproducible runtime,
 > native FSELF tooling, tests, safe folder deployment and release automation.
+
+> [!IMPORTANT]
+> **Filesystem access comes from [PS5 Lapy Bootstrap](https://github.com/BlackBearRevived/ps5-lapy-bootstrap).**
+> The build fetches the pinned upstream helper ([`tools/build-lapy-helper.py`](tools/build-lapy-helper.py)),
+> and the app asks it for access at startup
+> ([`src/platform/ps5/elevation`](src/platform/ps5/elevation)).
 
 > [!IMPORTANT]
 > **Rendering uses [ps5-opengl](https://github.com/BlackBearRevived/ps5-opengl).**
@@ -116,7 +129,7 @@ the chess rules, move generation and notation are implemented in `src/chess/`.
 | Category | Game |
 | Current version | `01.000.000` |
 | Version source | [`sce_sys/param.json`](sce_sys/param.json) |
-| Writable data | `/download0/prosperolichess` (title sandbox) |
+| Writable data | `/data/prosperolichess` (`/download0/prosperolichess` fallback) |
 
 ## Requirements
 
@@ -186,9 +199,11 @@ install formats. Version tags can publish the same files to a private release.
    so the executable is at `/data/homebrew/PPSA99009/eboot.bin`. For a package
    install, open `PPSA99009.pkg` in your installer.
 
-Both formats read assets from `/app0` and store player data under
-`/download0/prosperolichess`. Older saves in `/data/prosperolichess` are
-left in place and are not loaded automatically.
+Keeping the title ID as `PPSA99009` preserves your sign-in, saved games and
+settings in `/data/prosperolichess`. That folder is used once Lapy grants the
+app filesystem access; if it cannot (no ELF loader on TCP port 9021, say), the
+launch still works and keeps its data in the title's sandbox
+(`/download0/prosperolichess`) for that run.
 
 ## Deploy
 

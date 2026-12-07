@@ -163,6 +163,25 @@ The update helper uses [miniz](https://github.com/richgel999/miniz) 3.0.2,
 MIT, vendored unmodified in `third_party/miniz` with its `LICENSE`. That
 license is also shipped in `assets/licenses/miniz-MIT.txt`.
 
+## Filesystem elevation
+
+The package carries an exact-title one-shot helper built from the pinned
+[ps5-lapy-bootstrap](https://github.com/BlackBearRevived/ps5-lapy-bootstrap)
+revision `57fcc19` (the fork of
+[mpereiraesaa's PS5-Lapy-JB-Daemon](https://github.com/mpereiraesaa/PS5-Lapy-JB-Daemon),
+which builds on [ArkSama's PS5-Lapy-JB-Daemon](https://github.com/ArkSama/PS5-Lapy-JB-Daemon)).
+Its unmodified `owned-helper` target is built with the PS5 Payload SDK v0.42.
+Lapy is MIT licensed and its shared protocol header is LGPL-2.1-or-later. The
+pinned upstream source, generated manifest, ELF hash, protocol hash and required
+retry feature are verified before packaging (`tools/build-lapy-helper.py`); its
+license ships as `Lapy-MIT.txt`. The application-side client
+(`src/platform/ps5/elevation`) comes from the PS5 Native App Boilerplate and is
+GPL-3.0-or-later.
+
+The helper build also uses the pinned single-header
+[ps5log](https://github.com/mpereiraesaa/ps5-agc-gears/tree/1ae1f9182abd2770c131b97419034fb85173c2dc/native/ps5log)
+client, GPL-3.0-or-later.
+
 ## OpenGL runtime
 
 The PS5 build statically links the

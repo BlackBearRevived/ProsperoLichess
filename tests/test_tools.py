@@ -117,7 +117,7 @@ class ToolTests(unittest.TestCase):
         param = json.loads((ROOT / "sce_sys/param.json").read_text(encoding="utf-8"))
         title = param["titleId"]
         self.assertIn(f"/data/homebrew/{title}/", result.stdout)
-        self.assertIn(f"/data/homebrew/{title}.ffpkg", result.stdout)
+        self.assertIn(f"/data/homebrew/{title}.{{ffpkg,ffpfsc}}", result.stdout)
         self.assertIn("no network request was sent", result.stdout)
 
     def test_deploy_dry_run_uses_mocked_build_and_no_network(self):
@@ -147,8 +147,6 @@ class ToolTests(unittest.TestCase):
             environment.update(
                 PS5_HOST="192.0.2.1",
                 DEPLOY_DRY_RUN="1",
-                # An image can no longer be asked for: the folder is deployed whatever this says.
-                DEPLOY_FORMAT="ffpkg",
                 MOCK_ROOT=str(sandbox),
                 PATH=f"{mock_bin}{os.pathsep}{environment['PATH']}",
             )
@@ -166,6 +164,18 @@ class ToolTests(unittest.TestCase):
             self.assertNotIn("ffpkg", result.stdout)
             arguments = (sandbox / "make-arguments").read_text(encoding="utf-8").split()
             self.assertEqual(arguments[-1], "app")
+            # An image can no longer be asked for.
+            environment["DEPLOY_FORMAT"] = "ffpkg"
+            refused = subprocess.run(
+                ["bash", str(sandbox / "tools/deploy.sh")],
+                cwd=sandbox,
+                env=environment,
+                check=False,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(refused.returncode, 2)
+            self.assertIn("DEPLOY_FORMAT is no longer used", refused.stderr)
             self.assertIn("no network request was sent", result.stdout)
 
     def test_pull_request_builds_are_named_and_labelled(self):
@@ -198,13 +208,16 @@ class ToolTests(unittest.TestCase):
         ]
         for name in built_by:
             text = (ROOT / name).read_text(encoding="utf-8").lower()
-            self.assertNotIn("ffpfsc", text, name)
+            # The deploy script still removes an image an older build left on the console.
+            if name != "tools/deploy.sh":
+                self.assertNotIn("ffpfsc", text, name)
             self.assertNotIn("mkpfs", text, name)
         self.assertFalse((ROOT / "tools/setup-mkpfs-tooling.ps1").exists())
         # No local target builds an image either: the app folder and its ZIP are all there is.
         for name in [*built_by, "tools/doctor.sh", ".env.example"]:
             text = (ROOT / name).read_text(encoding="utf-8")
-            self.assertNotIn("DEPLOY_FORMAT", text, name)
+            if name != "tools/deploy.sh":
+                self.assertNotIn("DEPLOY_FORMAT", text, name)
             self.assertNotIn("ufs2tool", text.lower(), name)
             # The deploy script still removes an image an older build left on the console.
             if name != "tools/deploy.sh":

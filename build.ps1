@@ -8,6 +8,11 @@
 #>
 
 #requires -Version 5.1
+param(
+    [ValidateSet("Folder")]
+    [string]$OutputFormat = "Folder"
+)
+
 $ErrorActionPreference = "Stop"
 
 function Fail([string]$Message) {
@@ -41,7 +46,7 @@ foreach ($name in @(
         $arguments += "${name}=$value"
     }
 }
-$arguments += @("bash", (Convert-ToWslPath $build), "Folder")
+$arguments += @("bash", (Convert-ToWslPath $build), $OutputFormat)
 & wsl.exe @arguments
 if ($LASTEXITCODE -ne 0) {
     Fail "The WSL build failed."
