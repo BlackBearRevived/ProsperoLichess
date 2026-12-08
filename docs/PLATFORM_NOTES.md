@@ -23,9 +23,22 @@ environment.
 
 ## Filesystem
 
-The app reads packaged files from `/app0` and writes player data to
-`/download0/prosperolichess`. The ZIP and PKG use the same title ID and paths.
-Install updates with the app closed.
+- The mounted application source is read-only while the app runs; it is
+  resolved from `/app0` and known ShadowMountPlus folder mounts.
+- Startup first gives a resident Lapy service a bounded opportunity, then
+  sends the bundled exact-title one-shot helper to loopback TCP port 9021.
+- With filesystem elevation, persistent application data is stored at
+  `/data/prosperolichess`. The client and its build are the template's
+  [Lapy sandbox elevation](https://github.com/BlackBearRevived/ps5-native-app-boilerplate/blob/main/docs/SANDBOX_ELEVATION.md);
+  the helper is built by `tools/build-lapy-helper.py`.
+- `/download0/prosperolichess` remains the sandbox fallback when elevation is
+  unavailable; `downloadDataSize` keeps that fallback available.
+- Applications should use the sandbox path rather than relying on its host
+  backing-file location.
+- Availability of `/temp0` and other mounts depends on the loader and title
+  environment.
+- Native SaveData setup is not used. User state is deliberately separate from
+  `/data/homebrew/PPSA99009`, so replacing the app folder preserves it.
 
 ## Home-screen presentation
 

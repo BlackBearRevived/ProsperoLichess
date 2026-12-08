@@ -81,7 +81,16 @@ doctor:
 	@printf '%s\n' '==> [doctor] Checking the Linux/WSL host without changing it'
 	@bash tools/doctor.sh
 
-test: test-unit test-integration
+test: test-unit test-integration test-elevation
+
+.PHONY: test-elevation
+test-elevation:
+	@bash tools/setup-native-dependencies.sh >/dev/null
+	@mkdir -p build/tests
+	@$(HOST_CXX) $(HOST_TEST_CXXFLAGS) -idirafter .deps/native/ps5-payload-sdk/target/include \
+		tests/test_elevation.cpp $(HOST_TEST_LDFLAGS) -o build/tests/test_elevation
+	@build/tests/test_elevation
+	@printf '%s\n' 'Resident/one-shot Lapy client, exchange, and proof checks passed.'
 
 test-deps:
 	@printf '%s\n' '==> [test-deps] Fetching the pinned host-only GoogleTest source'
@@ -187,7 +196,8 @@ help:
 	  'make fonts           Rebake the SDF font atlases in assets/fonts' \
 	  'make init TITLE_ID=PPSA12345 APP_NAME="My App"  Configure app identity' \
 	  'make doctor          Check required and optional Linux/WSL tools' \
-	  'make test            Run all host unit and integration tests' \
+	  'make test            Run all host unit, integration and Lapy-client tests' \
+	  'make test-elevation  Run the Lapy elevation-client host tests' \
 	  'make test-deps       Fetch verified host-only GoogleTest source' \
 	  'make test-unit       Run host-native GoogleTest application tests' \
 	  'make test-integration  Run host tooling integration tests' \

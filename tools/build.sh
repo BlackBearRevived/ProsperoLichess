@@ -278,6 +278,21 @@ mkdir -p "$app/assets/licenses"
 cp "$root/LICENSE" "$app/assets/licenses/GPL-3.0.txt"
 cp "$root/THIRD_PARTY_NOTICES.md" "$app/assets/licenses/THIRD_PARTY_NOTICES.md"
 cp "$root/third_party/miniz/LICENSE" "$app/assets/licenses/miniz-MIT.txt"
+# The exact-title one-shot Lapy helper (upstream, pinned) gives the app filesystem
+# access: its data then lives in /data/prosperolichess (src/platform/ps5/elevation).
+helper="$build/lapy-helper/$title_id"
+python3 -B "$root/tools/build-lapy-helper.py" "$title_id" "$helper"
+cp "$helper/lapy.elf" "$app/lapy.elf"
+cp "$helper/lapy-manifest.json" "$app/lapy-manifest.json"
+cp "$helper/Lapy-MIT.txt" "$app/assets/licenses/Lapy-MIT.txt"
+python3 - "$app" <<'PY'
+import hashlib, json, pathlib, sys
+app = pathlib.Path(sys.argv[1])
+manifest = json.loads((app / "lapy-manifest.json").read_text())
+actual = hashlib.sha256((app / "lapy.elf").read_bytes()).hexdigest()
+assert manifest["elf_sha256"] == actual
+assert manifest["target_title"] == app.name and manifest["mode"] == "elf-helper"
+PY
 # Directory listing returns nothing under /app0 on the console, so each
 # audio folder carries an index of its files (read by save::list_files).
 for dir in "$app/assets/audio/music" "$app"/assets/audio/sfx/*/; do

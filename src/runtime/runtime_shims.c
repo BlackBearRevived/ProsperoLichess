@@ -19,6 +19,9 @@
 extern int sceKernelUsleep(uint32_t microseconds);
 extern uint64_t sceKernelGetProcessTime(void);
 
+/* The log opens before main() asks Lapy for filesystem access, so it always lives
+ * in the title sandbox; settings, account and records go to /data/prosperolichess
+ * once access is granted (src/platform/ps5/storage_paths.cpp). */
 #define PCH_DATA_DIR "/download0/prosperolichess"
 #define PCH_LOG_PATH PCH_DATA_DIR "/app.log"
 

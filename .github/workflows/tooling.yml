@@ -60,7 +60,8 @@ jobs:
             .deps/test
             .deps/pacbrew
             .deps/ps5-opengl
-          key: ${{ env.CACHE_PREFIX }}-${{ runner.os }}-${{ runner.arch }}-deps-${{ hashFiles('tools/setup-*-dependencies.sh', 'tools/fetch-opengl-sdk.sh') }}
+            .deps/lapy
+          key: ${{ env.CACHE_PREFIX }}-${{ runner.os }}-${{ runner.arch }}-deps-${{ hashFiles('tools/setup-*-dependencies.sh', 'tools/fetch-opengl-sdk.sh', 'tools/build-lapy-helper.py') }}
 
       - name: Restore compiler cache
         id: compiler
@@ -126,6 +127,9 @@ jobs:
 
       - name: Run host integration tests
         run: make test-integration
+
+      - name: Check the Lapy elevation client
+        run: make test-elevation
 
       - name: Reproduce clean-room runtime shim
         run: make libc
@@ -205,6 +209,7 @@ jobs:
             .deps/test
             .deps/pacbrew
             .deps/ps5-opengl
+            .deps/lapy
           key: ${{ steps.dependencies.outputs.cache-primary-key }}
 
       - name: Save compiler cache

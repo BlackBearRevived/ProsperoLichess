@@ -70,7 +70,7 @@ while screens change.
   `platform/ps5/net_sockets.c`) and the app's own name lookups on the system
   resolver. The system HTTP/SSL service (`platform/ps5/http_scehttp.cpp`)
   stays as a fallback and for comparison in unattended runs.
-- `lichess::Session` owns the client, the token (`/download0/prosperolichess/account.bin`),
+- `lichess::Session` owns the client, the token (`/data/prosperolichess/account.bin`),
   the account, the event stream, ongoing games, the TV stream and the daily
   puzzle, and turns responses into callbacks on the main thread.
 - Sign-in uses OAuth PKCE with a QR code; the phone is redirected to
