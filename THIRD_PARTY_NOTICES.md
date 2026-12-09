@@ -115,7 +115,19 @@ domain or MIT; see `src/third_party/stb/LICENSE`), vendored at the commit in
 picture (`assets/art/title.jpg`, the launch artwork at 1080p) is decoded by
 stb_image from the same commit (`src/third_party/stb/stb_image.inc`, same
 terms). It is linked into the
-PS5 application.
+PS5 application. The same stb_image build also decodes PNG for the interface
+kit's artwork cache (`src/gfx/artwork_cache.cpp`).
+
+## Text editing
+
+Text fields move the cursor and delete by whole characters (grapheme clusters)
+with [utf8proc](https://github.com/JuliaStrings/utf8proc) 2.12.0, Copyright (c)
+2014-2021 Steven G. Johnson, Jiahao Chen, Tony Kelman, Jonas Fonseca and other
+contributors, and (c) 2009 Public Software Group e. V., Berlin, MIT licence; its
+Unicode data tables are under the Unicode Data Files and Software licence (see
+`src/third_party/utf8proc/LICENSE.md`). It is vendored unmodified in
+`src/third_party/utf8proc/`, taken with the interface kit, and is linked into
+the PS5 application through `src/core/text_edit.cpp`.
 
 ## Text in other scripts
 

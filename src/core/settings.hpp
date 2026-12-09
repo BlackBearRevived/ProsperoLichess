@@ -30,6 +30,11 @@ struct Settings
     bool premoves = true;
     bool confirm_resign = true;
     bool vibration = true; // controller rumble on captures, checks and results
+    // The UI kit's legibility options (ui::with_legibility). Settings does not
+    // offer them yet, so they are not saved.
+    bool large_text = false;
+    bool reduce_transparency = false;
+    bool strong_focus = false;
 
     struct Resolution
     {
