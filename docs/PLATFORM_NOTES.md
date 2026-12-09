@@ -38,7 +38,7 @@ environment.
 - Availability of `/temp0` and other mounts depends on the loader and title
   environment.
 - Native SaveData setup is not used. User state is deliberately separate from
-  `/data/homebrew/PPSA99012`, so replacing the app folder preserves it.
+  `/data/homebrew/PPSA99009`, so replacing the app folder preserves it.
 
 ## Home-screen presentation
 

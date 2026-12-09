@@ -12,7 +12,7 @@
 
 TEST(Version, ReadsContentVersion)
 {
-    EXPECT_EQ(pch::content_version(R"({"titleId": "PPSA99012", "contentVersion": "01.002.030"})"),
+    EXPECT_EQ(pch::content_version(R"({"titleId": "PPSA99009", "contentVersion": "01.002.030"})"),
               "01.002.030");
     EXPECT_EQ(pch::content_version(R"({"contentVersion":"12.345.678","x":1})"), "12.345.678");
 }
