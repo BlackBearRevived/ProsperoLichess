@@ -110,7 +110,7 @@ with `PCH_ONLINE=1` for the two that talk to lichess.org): replay a script
 there and look at its pictures before sending it to a console. While the
 title runs, its pictures are read over FTP from
 `/data/prosperolichess/shots` (or, when Lapy access is unavailable, from the title's
-sandbox: `/mnt/sandbox/PPSA99009_000/download0/prosperolichess/shots`).
+sandbox: `/mnt/sandbox/PPSA99012_000/download0/prosperolichess/shots`).
 
 ## Trying an update
 

@@ -179,7 +179,7 @@ Streak and Storm run locally with local records. Lichess's own `/api/streak` and
 | D12 | Board looks | **Flat themes** (brown, blue, green, grey, purple) plus **procedural wood and marble shaders** | No AGPL images; looks premium at any resolution | — |
 | D13 | Sounds | **Synthesized placeholders now; your final set later, per Appendix B** | lila's standard set is non-free | lila's AGPL sets (piano, nes, sfx, futuristic), with attribution, only if you accept AGPL assets |
 | D14 | Repository | **`blackbearreloaded/ProsperoLichess`**, public, GPL-3.0-or-later, from the template, cloned to `~/ProsperoLichess` in WSL | Matches the other Prospero apps | Private |
-| D15 | Title IDs | **Release PPSA99009, development PPSA99009.** Verify both are unregistered first. | Already used: 99001–99005, 99007, 99008, 99020, 99021, 99137, 99751, 99790, 99997, 99999, 88900. 99030/31 are reserved for ProsperoPuzzles. | — |
+| D15 | Title IDs | **Release PPSA99012, development PPSA99012.** Verify both are unregistered first. | Already used: 99001–99005, 99007, 99008, 99020, 99021, 99137, 99751, 99790, 99997, 99999, 88900. 99030/31 are reserved for ProsperoPuzzles. | — |
 | D16 | Name and branding | **"ProsperoLichess — an unofficial lichess.org client."** No Lichess logo. Our own User-Agent: `ProsperoLichess/<ver> (PS5; +https://github.com/BlackBearRevived/ProsperoLichess)`. | Avoids implying it is official | — |
 | D17 | Relation to ProsperoPuzzles | **Separate repo, same layer design.** `platform/`, `core/`, `gfx/`, `ui/` and `audio/` have no dependencies on chess or puzzle code, so a shared kit can be extracted later. Whichever project proves a layer on hardware first donates it. | Neither exists yet; avoids coupling two releases | Build a shared kit first |
 | D18 | Engine | **None in v1.** Offline Stockfish is an M12 spike. It is hard-disabled while any online game is in progress. | Fair play; unvalidated libc++ threading; large NNUE files | Stockfish in v1 |
@@ -673,9 +673,9 @@ The mixer, synth, clips and SPSC command ring are as in ProsperoPuzzles 5.7: 16 
 
 ### M0: Bootstrap (offline)
 1. `gh repo create blackbearreloaded/ProsperoLichess --template blackbearreloaded/ps5-native-app-boilerplate --public --clone` in WSL. Record the template HEAD.
-2. `make init TITLE_ID=PPSA99009 APP_NAME="ProsperoLichess" CONTENT_SUFFIX=PROSPEROLICHESS1`.
+2. `make init TITLE_ID=PPSA99012 APP_NAME="ProsperoLichess" CONTENT_SUFFIX=PROSPEROLICHESS1`.
    - Check the content ID against the validator's regex.
-   - Check that PPSA99009 and 99041 are unregistered (a console listing, done in R1's preflight).
+   - Check that PPSA99012 and 99041 are unregistered (a console listing, done in R1's preflight).
 3. `make doctor deps test app` unchanged.
 4. Adapt the lint header rule to "ProsperoLichess". Remove the demo renderer and its test.
 5. Vendor `third_party/{yyjson, qrcodegen, sha256}` at pinned versions, each with its license file.
@@ -885,7 +885,7 @@ Additions:
    - `docs/HARDWARE_TESTING.md`
    - `CHANGELOG.md`
 7. **CI:** lint, host tests, fuzz smoke, the `libc` reproduction, the native build if the SDK asset is public, and a release on a `contentVersion` tag.
-8. Switch to **PPSA99009**, freeze the candidate, run the evidence ladder, and **tag `01.000.000`**.
+8. Switch to **PPSA99012**, freeze the candidate, run the evidence ladder, and **tag `01.000.000`**.
 
 **A11:** the soak and cycles pass on the frozen candidate, and the release assets verify (they download and their checksums match).
 
@@ -920,7 +920,7 @@ Never overwrite a running title. Presentation assets must be present, or the lau
 2. Start a bounded klog capture before launch and prove it connected.
 3. Take a baseline of the ShadowMount debug log.
 4. Launch and close with the title-aware `send-controller.sh`.
-5. After closing, pull `/user/download/PPSA99009/download0.dat` and extract it with `ufs2tool`.
+5. After closing, pull `/user/download/PPSA99012/download0.dat` and extract it with `ufs2tool`.
 
 **Owner-played runs (R8, R10b)**
 1. I arm capture first, then tell you "ready" with the capture deadline.
@@ -1000,7 +1000,7 @@ These are the only runs that need you in person. R5 and R7 can use approved inpu
 ## 10. Open questions
 
 1. **Name and branding (D16):** "ProsperoLichess — unofficial lichess.org client", or something else?
-2. **Repo and title IDs (D14, D15):** public `blackbearreloaded/ProsperoLichess`, with PPSA99009 for release and 99041 for development?
+2. **Repo and title IDs (D14, D15):** public `blackbearreloaded/ProsperoLichess`, with PPSA99012 for release and 99041 for development?
 3. **Sounds (D13):** will you supply a final set (Appendix B)? Or do you accept lila's AGPL sets (piano, nes, sfx, futuristic) with attribution?
 4. **Engine (D18):** is on-device Stockfish backlog, or a v1 requirement?
 5. **Online testing (D19):**

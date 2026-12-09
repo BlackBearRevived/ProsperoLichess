@@ -9,7 +9,7 @@
 namespace pch::storage
 {
 
-inline constexpr const char *kTitleId = "PPSA99009";
+inline constexpr const char *kTitleId = "PPSA99012";
 inline constexpr const char *kDataDirectory = "/data/prosperolichess";
 inline constexpr const char *kSandboxDataDirectory = "/download0/prosperolichess";
 

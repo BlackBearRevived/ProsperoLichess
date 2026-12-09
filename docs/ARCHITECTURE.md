@@ -13,7 +13,7 @@ built.
 - The interface layers (`src/gfx`, `src/ui`, `src/ui/components`) are the
   `ps5-homebrew-ui` kit at the commit in `src/ui/KIT_COMMIT`; see
   [UI.md](UI.md) for how screens are built on it.
-- Title `PPSA99009` for both console testing and releases.
+- Title `PPSA99012` for both console testing and releases.
 
 ## Frame loop
 
