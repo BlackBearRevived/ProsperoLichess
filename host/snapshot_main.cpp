@@ -510,7 +510,7 @@ int main(int argc, char **argv)
         pch::app::App app(pch::app::gpu_for(renderer), fonts, static_cast<float>(width) / 1920.0f,
                           root, assets, scenario.connect, scenario.boot);
         app.set_applied_resolution(2);
-        app.set_version("01.000.000");
+        app.set_version("1.000.000");
         if (scenario.signed_in)
             pch::host::preview_account(app, assets);
         pch::host::Run run{app, assets, scenario.connect, [&](const std::string &suffix)

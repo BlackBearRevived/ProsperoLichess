@@ -10,7 +10,7 @@
 namespace pch
 {
 
-// The "contentVersion" value (PlayStation NN.NNN.NNN, e.g. "01.000.000") from
+// The "contentVersion" value (N.NNN.NNN or NN.NNN.NNN, e.g. "1.000.000") from
 // param.json text, or "" when it is missing or malformed. Release tags use the
 // same string, so what the app shows matches the GitHub release.
 std::string content_version(std::string_view param_json);

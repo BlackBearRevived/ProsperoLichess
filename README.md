@@ -23,7 +23,7 @@
 The picture shows the Watch page running on a PlayStation 5, with a live game from Lichess TV.
 
 > [!NOTE]
-> The current version is `01.000.000`: see the
+> The current version is `1.000.000`: see the
 > [releases](https://github.com/BlackBearRevived/ProsperoLichess/releases) and the
 > [changelog](CHANGELOG.md).
 
@@ -127,7 +127,7 @@ the chess rules, move generation and notation are implemented in `src/chess/`.
 | Shell title | `ProsperoLichess` |
 | Title ID | `PPSA99009` |
 | Category | Game |
-| Current version | `01.000.000` |
+| Current version | `1.000.000` |
 | Version source | [`sce_sys/param.json`](sce_sys/param.json) |
 | Writable data | `/data/prosperolichess` (`/download0/prosperolichess` fallback) |
 
@@ -299,7 +299,7 @@ release-version source. Its PS5-format `contentVersion` is read at startup and
 shown on the home screen, and the release workflow uses it as the tag and
 release name. Do not add a `v` prefix.
 
-To publish a version, raise `contentVersion` (for example to `01.001.000`),
+To publish a version, raise `contentVersion` (for example to `1.001.000`),
 pass the local gates, push to `main`, and push a tag equal to `contentVersion`;
 GitHub Actions builds and releases it.
 
