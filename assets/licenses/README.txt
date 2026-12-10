@@ -16,6 +16,7 @@ licence. The texts those licences ask to be kept with the program are here:
   yyjson.txt             yyjson 0.13.0
   qrcodegen.txt          QR Code generator library by Project Nayuki
   stb.txt                stb_vorbis, stb_image and stb_truetype
+  utf8proc.txt           utf8proc 2.12.0 (MIT; Unicode data licence)
   HarfBuzz.txt           HarfBuzz 12.3.2
   chessnut-pieces.txt    the chessnut piece set (Apache License 2.0)
   Mesa/                  Mesa, part of the ps5-opengl runtime

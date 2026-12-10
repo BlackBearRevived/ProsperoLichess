@@ -2,14 +2,15 @@
 // Copyright (C) 2026 BlackBearReloaded
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
-// Pictures are read into memory and decoded from there, so stdio is left out;
-// JPEG is the only format the app ships.
+// Pictures are read into memory and decoded from there, so stdio is left out.
+// The app ships JPEG; PNG is there for the UI kit's artwork cache
+// (gfx/artwork_cache.cpp), which calls stb_image directly.
 
 #include "image.h"
 
 #define STB_IMAGE_IMPLEMENTATION 1
-#define STB_IMAGE_STATIC 1
 #define STBI_ONLY_JPEG 1
+#define STBI_ONLY_PNG 1
 #define STBI_NO_STDIO 1
 #define STBI_NO_LINEAR 1
 #define STBI_NO_HDR 1

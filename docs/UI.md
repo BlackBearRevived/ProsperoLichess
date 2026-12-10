@@ -21,7 +21,16 @@ Local changes to the kit, to carry over when it is updated: the `board` and
 `arrow` shapes and `GlBatch::delete_texture` (`src/gfx`), the chess cues and
 the `chess` sound set (`src/audio/cues.*`), `StatTileStyle::separator`, and
 `ui::default_theme()` (`components/component.cpp`), which returns the house
-theme: Acrylic with a deeper night, larger radii and softer hairlines.
+theme: Acrylic with a deeper night, larger radii and softer hairlines. The
+font layer (`src/gfx/font.*`) is the project's own: it draws other scripts
+with the console's fonts (shaping, bidi, CJK and Thai wrapping), so the kit's
+fallback faces and long-word breaking are not taken, and `DrawList::text`
+keeps its glyph loop for those borrowed faces. The kit's themes that use its
+`paper` sound set use `chess`. `Fonts::serif` (DejaVu Serif) is not baked, so
+serif headings fall back to the display face. The legibility settings
+(`large_text`, `reduce_transparency`, `strong_focus`) exist in `Settings` for
+`ui::with_legibility` but are not offered or saved yet. stb_image decodes PNG
+as well as JPEG for `gfx/artwork_cache`.
 
 ## The frame
 

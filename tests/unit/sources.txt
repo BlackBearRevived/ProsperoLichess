@@ -16,6 +16,8 @@ src/core/language.cpp
 src/core/save_file.cpp
 src/core/settings.cpp
 src/core/strings.cpp
+src/core/text_edit.cpp
+src/third_party/utf8proc/utf8proc.c
 src/core/version.cpp
 src/gfx/draw_list.cpp
 src/gfx/bidi.cpp
@@ -25,6 +27,7 @@ src/gfx/system_glyphs.cpp
 src/third_party/harfbuzz/harfbuzz.cpp
 src/third_party/stb/truetype.c
 src/gfx/triangulate.cpp
+src/gfx/artwork_cache.cpp
 src/chess/*.cpp
 host/curl_platform_host.cpp
 host/listener_posix.cpp
