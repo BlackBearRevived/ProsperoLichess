@@ -31,14 +31,14 @@ Two details are deliberate:
    **Actions**).
 2. Download the artifact named `ProsperoLichess-PR<number>-<commit>` from the run's **Artifacts**
    list. GitHub requires a signed-in account with access to the repository for this.
-3. Unpack it: it holds `PPSA99012.zip`, `PPSA99012.pkg`, and their checksums. Check the ZIP with
+3. Unpack it: it holds `PPSA99009.zip`, `PPSA99009.pkg`, and their checksums. Check the ZIP with
    `sha256sum -c SHA256SUMS`, then install as described in [Deployment](DEPLOYMENT.md).
 
 ## The label file
 
 `tools/build.sh` writes the environment variable `BUILD_LABEL` as one line to
 `build-label.txt` at the root of the app folder, next to `eboot.bin`
-(`dist/PPSA99012/build-label.txt` after a build, `/app0/build-label.txt` on the console).
+(`dist/PPSA99009/build-label.txt` after a build, `/app0/build-label.txt` on the console).
 The file is in the ZIP. The workflow sets the variable for pull requests
 only. A build without it writes no file, so a release never carries one.
 

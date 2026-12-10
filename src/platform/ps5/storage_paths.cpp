@@ -44,13 +44,13 @@ const std::string &app_root()
         if (!g_access)
             return std::string{"/app0"};
         for (const char *candidate :
-             {"/app0", "/system_ex/app/PPSA99012", "/data/homebrew/PPSA99012",
-              "/mnt/sandbox/PPSA99012_000/app0"})
+             {"/app0", "/system_ex/app/PPSA99009", "/data/homebrew/PPSA99009",
+              "/mnt/sandbox/PPSA99009_000/app0"})
         {
             if (file_exists(std::string(candidate) + "/eboot.bin"))
                 return std::string{candidate};
         }
-        return std::string{"/data/homebrew/PPSA99012"};
+        return std::string{"/data/homebrew/PPSA99009"};
     }();
     return root;
 }
