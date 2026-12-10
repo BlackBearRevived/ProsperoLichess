@@ -115,7 +115,7 @@ The picture shows the Watch page running on a PlayStation 5, with a live game fr
 > [OpenGL integration](docs/OPENGL_INTEGRATION.md).
 
 Once per launch the app asks homebrew.page whether a newer release is listed
-(one HTTPS GET of `https://homebrew.page/api/v1/apps/PPSA99012.json`, without
+(one HTTPS GET of `https://homebrew.page/api/v1/apps/PPSA99009.json`, without
 your Lichess token). Install newer builds using the ZIP or PKG below.
 
 Networking uses libcurl with OpenSSL (from PacBrew) over the console's own
@@ -125,7 +125,7 @@ the chess rules, move generation and notation are implemented in `src/chess/`.
 | Identity | Value |
 | --- | --- |
 | Shell title | `ProsperoLichess` |
-| Title ID | `PPSA99012` |
+| Title ID | `PPSA99009` |
 | Category | Game |
 | Current version | `01.000.000` |
 | Version source | [`sce_sys/param.json`](sce_sys/param.json) |
@@ -159,8 +159,8 @@ make
 Outputs are written to:
 
 ```text
-dist/PPSA99012/           complete title folder
-dist/PPSA99012.zip        folder archive
+dist/PPSA99009/           complete title folder
+dist/PPSA99009.zip        folder archive
 ```
 
 Useful development gates are:
@@ -187,19 +187,19 @@ install formats. Version tags can publish the same files to a private release.
 
 | File | Use |
 | --- | --- |
-| `PPSA99012.zip` | Extract the complete `PPSA99012/` folder for ShadowMount. |
-| `PPSA99012.pkg` | Install through a compatible homebrew package installer. |
-| `SHA256SUMS`, `PPSA99012.pkg.sha256` | Verify the downloaded ZIP and PKG. |
+| `PPSA99009.zip` | Extract the complete `PPSA99009/` folder for ShadowMount. |
+| `PPSA99009.pkg` | Install through a compatible homebrew package installer. |
+| `SHA256SUMS`, `PPSA99009.pkg.sha256` | Verify the downloaded ZIP and PKG. |
 
 ## Install or update
 
 1. Sign in to GitHub, open a successful **Build** run and download its app artifact.
-2. Extract the artifact. Run `sha256sum -c SHA256SUMS` and `sha256sum -c PPSA99012.pkg.sha256`.
+2. Extract the artifact. Run `sha256sum -c SHA256SUMS` and `sha256sum -c PPSA99009.pkg.sha256`.
 3. Close the app. For a folder install, extract the inner ZIP into `/data/homebrew/`
-   so the executable is at `/data/homebrew/PPSA99012/eboot.bin`. For a package
-   install, open `PPSA99012.pkg` in your installer.
+   so the executable is at `/data/homebrew/PPSA99009/eboot.bin`. For a package
+   install, open `PPSA99009.pkg` in your installer.
 
-Keeping the title ID as `PPSA99012` preserves your sign-in, saved games and
+Keeping the title ID as `PPSA99009` preserves your sign-in, saved games and
 settings in `/data/prosperolichess`. That folder is used once Lapy grants the
 app filesystem access; if it cannot (no ELF loader on TCP port 9021, say), the
 launch still works and keeps its data in the title's sandbox
@@ -303,7 +303,7 @@ To publish a version, raise `contentVersion` (for example to `01.001.000`),
 pass the local gates, push to `main`, and push a tag equal to `contentVersion`;
 GitHub Actions builds and releases it.
 
-Keep `PPSA99012`, `conceptId` and `contentId` stable for updates to this title.
+Keep `PPSA99009`, `conceptId` and `contentId` stable for updates to this title.
 Changing the title ID creates a separate PS5 application with separate saves.
 See [Configuration](docs/CONFIGURATION.md).
 

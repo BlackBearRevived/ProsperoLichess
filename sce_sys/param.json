@@ -12,9 +12,9 @@
   "attribute": 1644167168,
   "attribute2": 0,
   "attribute3": 1048576,
-  "conceptId": "99012",
+  "conceptId": "99009",
   "contentBadgeType": 1,
-  "contentId": "UP9000-PPSA99012_00-PROSPEROLICHESS1",
+  "contentId": "UP9000-PPSA99009_00-PROSPEROLICHESS1",
   "contentVersion": "01.000.000",
   "downloadDataSize": 256,
   "gameIntent": {
@@ -42,6 +42,6 @@
   },
   "requiredSystemSoftwareVersion": "0x0000000000000000",
   "sdkVersion": "0x0000000000000000",
-  "titleId": "PPSA99012",
+  "titleId": "PPSA99009",
   "versionFileUri": ""
 }
