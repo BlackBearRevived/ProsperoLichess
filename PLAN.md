@@ -37,7 +37,7 @@ Streak and Storm run locally with local records. Lichess's own `/api/streak` and
 - **A chessground-quality board** (section 5.7): animation, highlights, legal-move markers, premoves, promotion picker, figurine move list, clocks, several board themes and piece sets.
 - **Shell:** boot, home hub, settings, about/licenses, diagnostics, pause and game menus, toasts, offline and signed-out states.
 - Host unit tests, a host preview runner that talks to the real Lichess from WSL, and fixture-driven protocol tests.
-- A tagged `01.000.000` release.
+- A tagged `1.000.000` release.
 
 ### Excluded from v1
 - **Bullet and blitz seeks.** The Board API does not allow them (finding 6). Blitz is available against the AI and in direct challenges.
@@ -885,7 +885,7 @@ Additions:
    - `docs/HARDWARE_TESTING.md`
    - `CHANGELOG.md`
 7. **CI:** lint, host tests, fuzz smoke, the `libc` reproduction, the native build if the SDK asset is public, and a release on a `contentVersion` tag.
-8. Switch to **PPSA99009**, freeze the candidate, run the evidence ladder, and **tag `01.000.000`**.
+8. Switch to **PPSA99009**, freeze the candidate, run the evidence ladder, and **tag `1.000.000`**.
 
 **A11:** the soak and cycles pass on the frozen candidate, and the release assets verify (they download and their checksums match).
 

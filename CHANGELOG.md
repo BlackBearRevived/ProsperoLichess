@@ -1,6 +1,6 @@
 # Changelog
 
-## 01.000.000
+## 1.000.000
 
 - The release ZIP stores every file and folder as readable, writable and
   runnable by all (0777), which the console needs to start an app unpacked

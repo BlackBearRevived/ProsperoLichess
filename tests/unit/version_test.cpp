@@ -15,6 +15,8 @@ TEST(Version, ReadsContentVersion)
     EXPECT_EQ(pch::content_version(R"({"titleId": "PPSA99009", "contentVersion": "01.002.030"})"),
               "01.002.030");
     EXPECT_EQ(pch::content_version(R"({"contentVersion":"12.345.678","x":1})"), "12.345.678");
+    // Releases are written without the leading zero.
+    EXPECT_EQ(pch::content_version(R"({"contentVersion": "1.000.000"})"), "1.000.000");
 }
 
 TEST(Version, RejectsMissingOrMalformed)
@@ -22,6 +24,8 @@ TEST(Version, RejectsMissingOrMalformed)
     EXPECT_EQ(pch::content_version("{}"), "");
     EXPECT_EQ(pch::content_version(R"({"contentVersion": "1.0.0"})"), "");
     EXPECT_EQ(pch::content_version(R"({"contentVersion": "01.00a.000"})"), "");
+    EXPECT_EQ(pch::content_version(R"({"contentVersion": "1.00.0000"})"), "");
+    EXPECT_EQ(pch::content_version(R"({"contentVersion": "123.000.000"})"), "");
     EXPECT_EQ(pch::content_version(R"({"contentVersion": )"), "");
 }
 
@@ -29,6 +33,6 @@ TEST(Version, TheRepositoryParamJsonHasOne)
 {
     const std::string version =
         pch::read_content_version(std::string(PCH_SOURCE_DIR) + "/sce_sys/param.json");
-    EXPECT_EQ(version.size(), 10u) << version;
+    EXPECT_FALSE(version.empty());
     EXPECT_EQ(pch::read_content_version("/nonexistent/param.json"), "");
 }

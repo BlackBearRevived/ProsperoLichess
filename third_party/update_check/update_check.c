@@ -13,16 +13,19 @@
 
 #include <string.h>
 
-/* Content versions: NN.NNN.NNN, compared as three numbers. */
+/* Content versions: N.NNN.NNN or NN.NNN.NNN, compared as three numbers
+ * (so 1.000.000 and 01.000.000 are the same version). */
 
 int update_check_version_parse(const char *text, unsigned parts[3])
 {
-    static const char shape[] = "dd.ddd.ddd";
+    const char *shape = "dd.ddd.ddd";
     unsigned values[3] = {0, 0, 0};
     unsigned field = 0;
     size_t i;
     if (text == NULL)
         return 0;
+    if (text[0] >= '0' && text[0] <= '9' && text[1] == '.')
+        shape = "d.ddd.ddd";
     for (i = 0; shape[i] != '\0'; ++i)
     {
         const char c = text[i];

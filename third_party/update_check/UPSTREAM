@@ -1,3 +1,4 @@
 https://github.com/blackbearreloaded/ProsperoEden
 headless/update_check/update_check.h, headless/update_check/update_check.c
 commit e08b1dce48fbd9e2c3caa8ac0b3f28c58857e4ab
+Local change: update_check_version_parse also accepts N.NNN.NNN (no leading zero).
