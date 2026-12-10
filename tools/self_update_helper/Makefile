@@ -9,6 +9,11 @@ else
 include /opt/ps5-payload-sdk/toolchain/prospero.mk
 endif
 
+# CCACHE, when set, prefixes every compile. third_party/miniz is placed from
+# deps.json: python3 tools/deps.py fetch miniz.
+CC := $(CCACHE) $(CC)
+CXX := $(CCACHE) $(CXX)
+
 ROOT := ../..
 OUTPUT ?= $(ROOT)/build/self-update/self-updater.elf
 WORK := $(dir $(OUTPUT))

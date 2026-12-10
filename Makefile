@@ -20,9 +20,9 @@ OPENGL_SDK := .deps/ps5-opengl/current
 # COMBINED/NO_TGMATH_H configure the vendored Tatham puzzles (the PS5 SDK's
 # <tgmath.h> needs complex functions its libc does not declare).
 override APP_DEFINITIONS := $(strip GL_GLEXT_PROTOTYPES=1 COMBINED NO_TGMATH_H $(APP_DEFINITIONS))
-# HarfBuzz (pinned in tools/setup-native-dependencies.sh) shapes the text drawn
-# with the console's fonts; src/third_party/harfbuzz compiles its single file.
-HARFBUZZ := .deps/native/harfbuzz/harfbuzz-12.3.2/src
+# HarfBuzz (pinned in deps.json) shapes the text drawn with the console's fonts;
+# src/third_party/harfbuzz compiles its single file.
+HARFBUZZ := .deps/native/harfbuzz/src
 override APP_INCLUDE_PATHS := $(strip src third_party/update_check $(OPENGL_SDK)/include $(HARFBUZZ) \
 	$(APP_INCLUDE_PATHS))
 override APP_STATIC_ARCHIVES := $(strip .deps/ps5-opengl/libps5opengl-group.a $(APP_STATIC_ARCHIVES))
@@ -54,6 +54,8 @@ HOST_TEST_LDFLAGS ?= -Wl,--gc-sections
 GTEST_ARGS ?=
 BUILD_JOBS ?= $(shell nproc 2>/dev/null || echo 2)
 USE_CCACHE ?= 1
+# Prefix for compile commands; empty with USE_CCACHE=0 or without ccache.
+CCACHE := $(if $(filter 0,$(USE_CCACHE)),,$(shell command -v ccache 2>/dev/null))
 export BUILD_JOBS USE_CCACHE
 export HOST_CXX HOST_TEST_CXXFLAGS HOST_TEST_LDFLAGS
 export APP_DEFINITIONS APP_INCLUDE_PATHS APP_STATIC_ARCHIVES APP_IMPORT_STUBS APP_RUNTIME_MODULES
@@ -68,7 +70,7 @@ RUNTIME_INPUTS := tools/rebuild-libc.sh tools/build-host-tools.sh tools/ninja-bu
 	$(wildcard tooling/native/runtime/*.txt)
 HOST_UNIT_TEST := build/tests/unit_tests
 
-.PHONY: all app build init doctor test test-deps test-unit test-integration libc deps opengl host-snapshots fonts pacbrew pacbrew-list assets-check format format-check tidy lint check deploy undeploy clean distclean help
+.PHONY: all app build init doctor test test-deps test-unit test-integration libc deps deps-all deps-verify deps-outdated deps-update deps-bundle opengl host-snapshots fonts pacbrew pacbrew-list assets-check format format-check tidy lint check deploy undeploy clean distclean help
 
 all: app
 build: app
@@ -87,8 +89,9 @@ test: test-unit test-integration test-elevation
 test-elevation:
 	@bash tools/setup-native-dependencies.sh >/dev/null
 	@mkdir -p build/tests
-	@$(HOST_CXX) $(HOST_TEST_CXXFLAGS) -idirafter .deps/native/ps5-payload-sdk/target/include \
-		tests/test_elevation.cpp $(HOST_TEST_LDFLAGS) -o build/tests/test_elevation
+	@$(CCACHE) $(HOST_CXX) $(HOST_TEST_CXXFLAGS) -idirafter .deps/native/ps5-payload-sdk/target/include \
+		-c tests/test_elevation.cpp -o build/tests/test_elevation.o
+	@$(HOST_CXX) build/tests/test_elevation.o $(HOST_TEST_LDFLAGS) -o build/tests/test_elevation
 	@build/tests/test_elevation
 	@printf '%s\n' 'Resident/one-shot Lapy client, exchange, and proof checks passed.'
 
@@ -107,11 +110,31 @@ test-integration:
 	@printf '%s\n' '==> [test-integration] Running host tooling integration tests'
 	@python3 -m unittest discover -s tests -p 'test_*.py' -v
 
+# Every pin is in deps.json; tools/deps.py and docs/DEPENDENCIES.md explain the rest.
 deps: test-deps
 	@printf '%s\n' '==> [deps] Fetching declared native dependencies'
 	@bash tools/setup-native-dependencies.sh
 	@bash tools/setup-pacbrew-dependencies.sh --environment
 	@bash tools/prepare-opengl.sh
+
+deps-all:
+	@printf '%s\n' '==> [deps] Fetching every entry of deps.json'
+	@python3 tools/deps.py fetch
+
+deps-verify:
+	@python3 tools/deps.py verify
+
+deps-outdated:
+	@python3 tools/deps.py outdated
+
+# make deps-update NAME=<entry>|all [TO=<tag, branch or commit>]
+deps-update:
+	@test -n "$(NAME)" || { echo 'usage: make deps-update NAME=<entry>|all [TO=<version>]' >&2; exit 2; }
+	@python3 tools/deps.py update $(if $(filter all,$(NAME)),--all,$(NAME)) $(if $(TO),--to $(TO))
+
+deps-bundle:
+	@mkdir -p dist
+	@python3 tools/deps.py bundle dist/$(notdir $(CURDIR))-source.tar.gz
 
 opengl:
 	@printf '%s\n' '==> [opengl] Preparing the ps5-opengl SDK link group'
@@ -202,6 +225,11 @@ help:
 	  'make test-unit       Run host-native GoogleTest application tests' \
 	  'make test-integration  Run host tooling integration tests' \
 	  'make deps            Fetch native dependencies into .deps/' \
+	  'make deps-all        Fetch every entry of deps.json' \
+	  'make deps-verify     Check fetched dependencies against deps.json' \
+	  'make deps-outdated   List entries with a newer upstream release' \
+	  'make deps-update NAME=<entry>|all [TO=<version>]  Move pins to newer releases' \
+	  'make deps-bundle     Archive the bundled upstream sources into dist/' \
 	  'make pacbrew         Fetch the pinned PacBrew ports sysroot' \
 	  'make pacbrew-list    List PacBrew pkg-config module names' \
 	  'make assets-check    Validate the current presentation assets' \

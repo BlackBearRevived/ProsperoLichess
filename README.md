@@ -111,7 +111,8 @@ The picture shows the Watch page running on a PlayStation 5, with a live game fr
 > **Rendering uses [ps5-opengl](https://github.com/BlackBearRevived/ps5-opengl).**
 > The app creates an OpenGL 4.6 Core context through EGL and links the
 > ps5-opengl SDK statically. The SDK release is pinned by version and checksum
-> in [`tools/fetch-opengl-sdk.sh`](tools/fetch-opengl-sdk.sh); see
+> in [`deps.json`](deps.json), with every other dependency
+> ([Dependencies](docs/DEPENDENCIES.md)); see
 > [OpenGL integration](docs/OPENGL_INTEGRATION.md).
 
 Once per launch the app asks homebrew.page whether a newer release is listed

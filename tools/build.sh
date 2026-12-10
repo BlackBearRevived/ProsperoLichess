@@ -48,8 +48,8 @@ if not re.fullmatch(r"\d{5}", concept_id):
 if (not re.fullmatch(r"[A-Z]{2}\d{4}-PPSA\d{5}_00-[A-Z0-9]{16}", content_id)
         or title_id not in content_id):
     raise SystemExit("param.json contentId must be valid and contain titleId")
-if not re.fullmatch(r"\d{1,2}\.\d{3}\.\d{3}", value.get("contentVersion", "")):
-    raise SystemExit("param.json contentVersion must use N.NNN.NNN or NN.NNN.NNN")
+if not re.fullmatch(r"[1-9]\d?\.\d{3}\.\d{3}", value.get("contentVersion", "")):
+    raise SystemExit("param.json contentVersion must use N.NNN.NNN without a leading zero, such as 1.000.010")
 if not re.fullmatch(r"\d{2}\.\d{2}", value.get("masterVersion", "")):
     raise SystemExit("param.json masterVersion must use NN.NN")
 size = value.get("downloadDataSize")
@@ -277,7 +277,8 @@ fi
 mkdir -p "$app/assets/licenses"
 cp "$root/LICENSE" "$app/assets/licenses/GPL-3.0.txt"
 cp "$root/THIRD_PARTY_NOTICES.md" "$app/assets/licenses/THIRD_PARTY_NOTICES.md"
-cp "$root/third_party/miniz/LICENSE" "$app/assets/licenses/miniz-MIT.txt"
+miniz=$(python3 "$root/tools/deps.py" fetch --print miniz)
+cp "$miniz/LICENSE" "$app/assets/licenses/miniz-MIT.txt"
 # The exact-title one-shot Lapy helper (upstream, pinned) gives the app filesystem
 # access: its data then lives in /data/prosperolichess (src/platform/ps5/elevation).
 helper="$build/lapy-helper/$title_id"
