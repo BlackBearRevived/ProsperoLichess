@@ -10,7 +10,7 @@ cxx=$(command -v "${HOST_CXX:-clang++}")
 cc=$(command -v "${HOST_CC:-clang}")
 build="$root/build/host-snapshots"
 bash "$root/tools/setup-native-dependencies.sh" --skip-sdk >/dev/null
-harfbuzz="$root/.deps/native/harfbuzz/harfbuzz-12.3.2/src"
+harfbuzz="$root/.deps/native/harfbuzz/src"
 ninja_begin "$build/build.ninja"
 
 # Every host source: the snapshot driver, its scenarios and the platform stand-ins.

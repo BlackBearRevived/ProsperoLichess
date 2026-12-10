@@ -15,7 +15,7 @@ Change these fields together when creating a new application:
 | `titleId` | Unique `PPSA` plus five-digit application identifier. |
 | `conceptId` | Five numeric characters; normally the numeric title-ID portion. |
 | `contentId` | Package identity containing the title ID and a 16-character suffix. |
-| `contentVersion` | Application and repository release version in `N.NNN.NNN` form (`NN.NNN.NNN` is also accepted). |
+| `contentVersion` | Application and repository release version in `N.NNN.NNN` form with no leading zero (`1.000.010`). |
 | `masterVersion` | Compatible release baseline in `NN.NN` form. |
 | `downloadDataSize` | Reservation that makes `/download0` available. |
 
@@ -37,7 +37,7 @@ It derives the 16-character content suffix from the app name unless
 
 This project does not use Semantic Versioning. `contentVersion` is the only
 release number, written `N.NNN.NNN` without a leading zero, for example
-`1.002.003` (the older `NN.NNN.NNN` form is still accepted). Use that exact value for the Git tag and GitHub Release name—do
+`1.002.003`. The build, `make lint` and CI refuse a leading zero (`01.002.003`). Use that exact value for the Git tag and GitHub Release name—do
 not add a `v` prefix:
 
 ```bash

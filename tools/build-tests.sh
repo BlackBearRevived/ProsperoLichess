@@ -55,7 +55,7 @@ for source in "${sources[@]}"; do
     else
         ninja_edge CXX "$object" "${compiler_cache[@]}" "$cxx" "${flags[@]}" -pthread \
             "${sanitizers[@]}" -DCOMBINED -DPCH_HOST=1 "-DPCH_SOURCE_DIR=\"$root\"" -I"$root/src" -I"$root/tests" \
-            -isystem "$root/.deps/native/harfbuzz/harfbuzz-12.3.2/src" \
+            -isystem "$root/.deps/native/harfbuzz/src" \
             -I"$root/src/third_party/sgt-puzzles" \
             -isystem "$gtest/googletest/include" -MD -MF "$object.d" -c "$source" -o "$object"
     fi

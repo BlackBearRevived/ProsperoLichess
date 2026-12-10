@@ -9,6 +9,7 @@ set -euo pipefail
 
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 cd "$root"
+python3 tools/deps.py lint
 bash tools/setup-native-dependencies.sh >/dev/null
 bash tools/run_clang_format.sh --check
 # Clang static analysis is slow: CI sets LINT_SKIP_TIDY=1, a plain make lint still runs it.
@@ -64,8 +65,8 @@ if not re.fullmatch(r"\d{5}", param.get("conceptId", "")):
 if (not re.fullmatch(r"[A-Z]{2}\d{4}-PPSA\d{5}_00-[A-Z0-9]{16}", content_id)
         or title_id not in content_id):
     raise SystemExit("param.json contentId must be valid and contain titleId")
-if not re.fullmatch(r"\d{1,2}\.\d{3}\.\d{3}", param.get("contentVersion", "")):
-    raise SystemExit("param.json contentVersion must use N.NNN.NNN or NN.NNN.NNN")
+if not re.fullmatch(r"[1-9]\d?\.\d{3}\.\d{3}", param.get("contentVersion", "")):
+    raise SystemExit("param.json contentVersion must use N.NNN.NNN without a leading zero, such as 1.000.010")
 if not re.fullmatch(r"\d{2}\.\d{2}", param.get("masterVersion", "")):
     raise SystemExit("param.json masterVersion must use NN.NN")
 size = param.get("downloadDataSize")

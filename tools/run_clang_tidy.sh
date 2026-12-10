@@ -27,7 +27,7 @@ gtest=$(bash "$root/tools/setup-test-dependencies.sh")
 mapfile -d '' test_sources < <(find "$root/tests" -type f -name '*.cpp' -print0)
 if (( ${#test_sources[@]} )); then
     "$tidy" "${test_sources[@]}" --quiet --warnings-as-errors='*' -- \
-        -std=c++20 -DCOMBINED -I"$root/src" -I"$root/tests" -isystem "$root/.deps/native/harfbuzz/harfbuzz-12.3.2/src" \
+        -std=c++20 -DCOMBINED -I"$root/src" -I"$root/tests" -isystem "$root/.deps/native/harfbuzz/src" \
         -I"$root/src/third_party/sgt-puzzles" -isystem "$gtest/googletest/include"
 fi
 
@@ -53,6 +53,6 @@ if (( ${#app_cpp_sources[@]} )); then
         -std=c++20 -fno-exceptions -fno-rtti --target=x86_64-sie-ps5 \
         -DGL_GLEXT_PROTOTYPES=1 -DCOMBINED -I"$root/src" -I"$root/third_party/update_check" \
         -I"$root/src/third_party/sgt-puzzles" -isystem "$opengl" \
-        -isystem "$pacbrew" -DCURL_STATICLIB -isystem "$root/.deps/native/harfbuzz/harfbuzz-12.3.2/src" \
+        -isystem "$pacbrew" -DCURL_STATICLIB -isystem "$root/.deps/native/harfbuzz/src" \
         -isystem "$sdk/target/include/c++/v1" -isystem "$sdk/target/include"
 fi
